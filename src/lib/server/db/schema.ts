@@ -15,10 +15,10 @@ export const session = pgTable('session', {
 
 export const event = pgTable('event', {
 	id: serial('id').primaryKey(),
-	title: text('title'),
+	title: text('title').notNull(),
 	startTime: timestamp('start_time').notNull(),
-	endTime: timestamp('end_time'),
-	location: text('location'),
+	endTime: timestamp('end_time').notNull(),
+	location: text('location').notNull(),
 	description: text('description')
 });
 
