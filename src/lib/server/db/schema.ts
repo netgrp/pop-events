@@ -13,6 +13,16 @@ export const session = pgTable('session', {
 	expiresAt: timestamp('expires_at', { withTimezone: true, mode: 'date' }).notNull()
 });
 
+export const event = pgTable('event', {
+	id: serial('id').primaryKey(),
+	title: text('title'),
+	startTime: timestamp('start_time').notNull(),
+	endTime: timestamp('end_time'),
+	location: text('location'),
+	description: text('description')
+});
+
+
 export type Session = typeof session.$inferSelect;
 
 export type User = typeof user.$inferSelect;
