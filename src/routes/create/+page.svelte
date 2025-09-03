@@ -5,7 +5,8 @@
 <h1>Opret event</h1>
 <form method="post" use:enhance>
 	<label>
-		<input name="title" placeholder="Titel"/>
+		Titel:
+		<input name="title" type="text"/>
 	</label>
 	<label>
 		Starttidspunkt:
@@ -16,10 +17,12 @@
 		<input type="datetime-local" name="endTime"/>
 	</label>
 	<label>
-		<input name="location" placeholder="Lokation"/>
+		Lokation:
+		<input name="location" type="text"/>
 	</label>
 	<label>
-		<input name="description" placeholder="Beskrivelse"/>
+		Beskrivelse:
+		<input name="description" type="text"/>
 	</label>
 </form>
 
