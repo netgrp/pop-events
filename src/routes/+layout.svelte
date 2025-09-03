@@ -16,7 +16,9 @@
 			<div class="flex grow-6 items-center justify-center">
 				<a class="text-5xl font-bold" href="/"> POP Events</a>
 			</div>
-			<div class="grow-1">3</div>
+			<div class="grow-1">
+				<a href="/create">create event</a>
+			</div>
 		</nav>
 	</header>
 
