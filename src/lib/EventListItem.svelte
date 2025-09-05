@@ -9,10 +9,10 @@
 		} = $props();
 </script>
 
-<li>
-	<a href={`/${event.id}`}>
+<li class="border p-1 my-10">
+	<a href={`/${event.id}`} class="flex flex-row">
 		<img alt="picture here">
-		<div>
+		<div class="flex flex-col">
 			<h1>{event.title}</h1>
 			<div>
 				<p>{event.location}, {event.startTime} - {event.endTime}</p>
