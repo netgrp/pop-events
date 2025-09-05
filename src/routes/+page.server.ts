@@ -1,0 +1,19 @@
+import type { PageServerLoad } from "./$types";
+import { db } from "$lib/server/db";
+import * as schema from "$lib/server/db/schema";
+
+
+
+export const load: PageServerLoad = async () => {
+	const events = await db
+		.select({
+			title: schema.event.title,
+			location: schema.event.location,
+			startTime: schema.event.startTime,
+			endTime: schema.event.endTime,
+			description: schema.event.description
+		})
+		.from(schema.event);
+		
+		return { events };
+};
