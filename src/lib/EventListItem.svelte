@@ -9,7 +9,7 @@
 		} = $props();
 </script>
 
-<li class="border p-1 my-10">
+<li class="border p-1 bg-white my-10">
 	<a href={`/${event.id}`} class="flex flex-row">
 		<img alt="picture here">
 		<div class="flex flex-col">
