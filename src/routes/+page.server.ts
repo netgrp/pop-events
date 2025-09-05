@@ -7,6 +7,7 @@ import * as schema from "$lib/server/db/schema";
 export const load: PageServerLoad = async () => {
 	const events = await db
 		.select({
+			id: schema.event.id,
 			title: schema.event.title,
 			location: schema.event.location,
 			startTime: schema.event.startTime,
