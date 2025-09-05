@@ -22,7 +22,7 @@
 		</nav>
 	</header>
 
-	<main>
+	<main class="w-3/5 self-center h-screen bg-gray-100">
 		{@render children?.()}
 	</main>
 </div>
