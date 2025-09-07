@@ -6,14 +6,7 @@
 		startTime: Date,
 		endTime: Date,
 		description: string | null
-		} = $props();
-	
-	const options = {
-		month: "2-digit",
-		day: "2-digit",
-		hour: "2-digit",
-		minute: "2-digit",
-	};
+	} = $props();
 
 	let formattedDateString = $state("");
 	if (event.startTime.getDate() == event.endTime.getDate()
