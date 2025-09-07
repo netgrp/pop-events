@@ -5,9 +5,8 @@
 </script>
 
 <ul>
-{#each data.events as { id, title, location, startTime, endTime, description }}
-	<!-- TODO: Fix this. Does NOT feel right -->
-	<EventListItem { id } { title } { location } { startTime } { endTime } { description } />
+{#each data.events as event}
+	<EventListItem { ...event } />
 {/each}
 </ul>
 <h1 class="text-3xl font-bold underline">Welcome to SvelteKit</h1>
