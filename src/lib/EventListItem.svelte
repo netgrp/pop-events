@@ -6,6 +6,7 @@
 		startTime: Date,
 		endTime: Date,
 		description: string | null
+		image: number | null
 	} = $props();
 
 	let formattedDateString = $state("");
@@ -19,7 +20,7 @@
 
 <li class="border p-1 bg-white my-10">
 	<a href={`/${event.id}`} class="flex flex-row gap-2">
-		<img alt="pic" class="flex-2 border-4">
+		<img alt="pic" class="flex-2 border-4" src='/img/{event.image}'>
 		<div class="flex flex-col flex-7">
 			<h1 class="text-3xl font-bold">{event.title}</h1>
 			<div>
