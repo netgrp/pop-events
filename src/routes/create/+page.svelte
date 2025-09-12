@@ -27,7 +27,7 @@
 	class="border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 user-invalid:focus:border-red-500 user-invalid:focus:ring-red-500 user-invalid:border-red-500"/>
 	
 	<input type="file" name="image" formenctype="multipart/form-data" required
-	class="border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 user-invalid:focus:border-red-500 user-invalid:focus:ring-red-500 user-invalid:border-red-500"/>
+	class="border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500  user-invalid:border-red-500"/>
 
 	<button class="border-1 p-1">Opret event!</button>
 </form>
