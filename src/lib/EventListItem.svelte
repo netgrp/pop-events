@@ -20,8 +20,8 @@
 
 <li class="border p-1 bg-white my-10">
 	<a href={`/${event.id}`} class="flex flex-row gap-2">
-		<img alt="pic" class="flex-2 border-4" src='/img/{event.image}'>
-		<div class="flex flex-col flex-7">
+		<img alt="pic" class="flex-2 border-4 aspect-[1/1.414]" src='/img/{event.image}'>
+		<div class="flex flex-col flex-8">
 			<h1 class="text-3xl font-bold">{event.title}</h1>
 			<div>
 				<p class="font-light text-xl text-gray-400">{event.location}, {formattedDateString}</p>
