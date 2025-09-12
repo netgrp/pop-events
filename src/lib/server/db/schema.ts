@@ -19,7 +19,13 @@ export const event = pgTable('event', {
 	startTime: timestamp('start_time').notNull(),
 	endTime: timestamp('end_time').notNull(),
 	location: text('location').notNull(),
-	description: text('description')
+	description: text('description'),
+	image: integer('image').unique().references(() => eventImage.id)
+});
+
+export const eventImage = pgTable('eventImage', {
+	id: serial('id').primaryKey(),
+	filename: text('filename').notNull().unique()
 });
 
 
