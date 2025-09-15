@@ -9,7 +9,8 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-	<header class="h-max border-b-2">
+<div class="flex flex-col h-screen">
+	<header class="h-max border-b-2 z-10 bg-white">
 		<nav class="flex">
 			<div class="flex-1">1</div>
 			<div class="flex flex-6 items-center justify-center">
@@ -21,8 +22,11 @@
 		</nav>
 	</header>
 
-	<main class="flex flex-col bg-[url(src/lib/assets/pop_panorama.jpg)] bg-center">
-		<div id="wrapper" class="w-7/10 self-center h-screen bg-white">
-		{@render children?.()}
+	<main class="flex flex-col grow relative">
+		<div class="bg-[url(src/lib/assets/pop_panorama.jpg)] h-full bg-center w-screen scale-110 blur-md absolute"></div>
+
+		<div id="wrapper" class="w-7/10 mx-auto self-center h-full bg-white overflow-auto absolute">
+			{@render children?.()}	
 		</div>
 	</main>
+</div>
