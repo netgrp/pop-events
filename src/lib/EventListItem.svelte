@@ -18,7 +18,7 @@
 	}
 </script>
 
-<li class="border p-1 bg-white my-10">
+<li class="border p-1 bg-white mb-10">
 	<a href={`/${event.id}`} class="flex flex-row gap-2">
 		<img alt="pic" class="flex-2 border-4 aspect-[1/1.414]" src='/img/{event.image}'>
 		<div class="flex flex-col flex-8">
