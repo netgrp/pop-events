@@ -2,9 +2,9 @@
     import { enhance } from "$app/forms";
 </script>
 
-<h1 class="text-5xl my-8">Opret event</h1>
-
 <form method="post" class="flex flex-col items-center justify-center space-y-8" use:enhance>
+	<h1 class="text-5xl my-8">Opret event</h1>
+	
 	<div class = "flex flex-row">
 		<div class="flex flex-col space-y-4 w-1/2 px-2">
 			<input name="title" type="text" placeholder="Titel" required
@@ -33,7 +33,7 @@
 				Upload en plakat:
 			</label>
 			<input type="file" name="image" formenctype="multipart/form-data" required
-			class="mb-1 file:mr-4 file:rounded-md file:border file:border-gray-300 file:shadow-sm file:px-4 file:py-2 file:text-black hover:file:border-blue-500 hover:file:ring-blue-500" aria-describedby="file_input_help"/>
+			class=" mb-1 file:mr-4 file:rounded-md file:border file:border-gray-300 file:shadow-sm file:px-4 file:py-2 file:text-black hover:file:border-blue-500 hover:file:ring-blue-500" aria-describedby="file_input_help"/>
 			<p class="mt-0 text-sm text-gray-500" id="file_input_help">PNG, JPG or PDF.</p>
 		</div>
 		<div class="flex flex-col w-full px-2">
