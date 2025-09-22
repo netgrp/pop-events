@@ -12,7 +12,9 @@
 <div class="flex flex-col h-screen">
 	<header class="h-max border-b-2 z-10 bg-white">
 		<nav class="flex">
-			<div class="flex-1">1</div>
+			<div class="flex-1">
+				<a href="/login">login</a>
+			</div>
 			<div class="flex flex-6 items-center justify-center">
 				<a class="text-5xl font-bold" href="/"> POP Events</a>
 			</div>
