@@ -6,7 +6,7 @@
 </script>
 
 <form method="post" action="?/login" use:enhance class="flex flex-col items-center justify-center space-y-4">
-	<h1 class="mt-20 text-4xl ">Login</h1>
+	<h1 class="mt-20 text-4xl ">Log ind</h1>
 
 	<input
 		name="username"
@@ -22,7 +22,7 @@
 		class="border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
 	/>
 	
-	<button class="border-1 p-1">Login</button>
+	<button class="border-1 rounded-md p-1.5 hover:ring-1 hover:ring-blue-500 hover:border-blue-500 ">Log ind</button>
 
 	<p style='color: darkred'>{form?.message ?? ''}</p>
 </form>
