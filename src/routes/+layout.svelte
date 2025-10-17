@@ -2,7 +2,7 @@
 	import '../app.css';
 	import favicon from '$lib/assets/favicon.svg';
 	
-	let { children } = $props();
+	let { children, data } = $props();
 </script>
 
 <svelte:head>
@@ -13,7 +13,11 @@
 	<header class="h-max border-b-2 z-10 bg-white">
 		<nav class="flex">
 			<div class="flex-1">
-				<a href="/login">login</a>
+				{#if data.user}
+					<p>logged in as {data.user.username}</p>
+				{:else}
+					<a href="/login">login</a>
+				{/if}
 			</div>
 			<div class="flex flex-6 items-center justify-center">
 				<a class="text-5xl font-bold" href="/"> POP Events</a>
