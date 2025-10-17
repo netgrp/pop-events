@@ -23,7 +23,9 @@
 				<a class="text-5xl font-bold" href="/"> POP Events</a>
 			</div>
 			<div class="flex-1">
-				<a href="/create">create event</a>
+				{#if data.user}
+					<a href="/create">create event</a>
+				{/if}
 			</div>
 		</nav>
 	</header>
