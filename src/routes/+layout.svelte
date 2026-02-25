@@ -31,8 +31,6 @@
 	</header>
 
 	<main class="flex flex-col grow relative">
-		<div class="bg-[url(src/lib/assets/pop_panorama.jpg)] h-full bg-center w-screen scale-110 blur-md absolute"></div>
-
 		<div id="wrapper" class="w-7/10 mx-auto self-center h-full bg-white overflow-auto absolute">
 			{@render children?.()}	
 		</div>

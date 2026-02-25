@@ -1,8 +1,43 @@
 import { fail } from "@sveltejs/kit";
 import type { Actions } from "./$types";
 import { db } from "$lib/server/db";
-import * as table from '$lib/server/db/schema';
+import * as schema from '$lib/server/db/schema';
+import { writeNewAssignmentImage } from "$lib/imageHandler";
 
+async function storeSubmissionImage(form: FormData) {
+	const image = form.get('image');
+
+	if (!(image instanceof File) || image.size === 0) {
+		return fail(400, { message: 'No image found' });
+	}
+
+	const originalFilename = image.name;
+
+	const fileSuffix = originalFilename.slice(originalFilename.lastIndexOf('.'));
+
+	const newFilename = await writeNewAssignmentImage(image, fileSuffix);
+
+	let imageId: number | undefined;
+
+	try {
+		const [{ insertedId }] = await db
+			.insert(schema.fileData)
+			.values({
+				fileName: newFilename,
+				fileType: fileSuffix
+			 })
+			.returning({ insertedId: schema.fileData.id });
+		imageId = insertedId;
+	} catch (e) {
+		await deleteAssignmentImage(newFilename);
+	}
+
+	if (imageId == undefined) {
+		return fail(500, { message: 'image could not be uploaded' });
+	}
+
+	return imageId;
+}
 
 export const actions: Actions = {
 	default: async (event) => {
@@ -27,13 +62,16 @@ export const actions: Actions = {
 
 		const description = formData.get('description');
 		if (typeof description !== 'string') { return fail(400, { errorMessage: errorMessage }) }
+
+		const image = formData.get('image');
+
 		
 		console.log("title: \'",title,"\', startTime: \'",startTime,"\', endTime: \'",endTime,"\', Location\'",location,"\', Desc: \'",description,"\'");
 
 
 		try {
-			await db.insert(table.event)
-			.values({ 
+			await db.insert(schema.event)
+			.values({
 				title: title, 
 				startTime: parsedStartTime, 
 				endTime: parsedEndTime, 

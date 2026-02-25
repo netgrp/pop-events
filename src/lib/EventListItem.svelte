@@ -24,7 +24,7 @@
 		<div class="flex flex-col flex-8">
 			<h1 class="text-3xl font-bold">{event.title}</h1>
 			<div>
-				<p class="font-light text-xl text-gray-400">{event.location}, {formattedDateString}</p>
+				<p>{event.location}, {formattedDateString}</p>
 			</div>
 			<p>{event.description}</p>
 		</div>
