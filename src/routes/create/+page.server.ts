@@ -2,7 +2,7 @@ import { fail } from "@sveltejs/kit";
 import type { Actions } from "./$types";
 import { db } from "$lib/server/db";
 import * as schema from '$lib/server/db/schema';
-import { writeNewAssignmentImage } from "$lib/imageHandler";
+import { deleteAssignmentImage, writeNewAssignmentImage } from "$lib/imageHandler";
 
 async function storeSubmissionImage(form: FormData) {
 	const image = form.get('image');
@@ -40,8 +40,8 @@ async function storeSubmissionImage(form: FormData) {
 }
 
 export const actions: Actions = {
-	default: async (event) => {
-		const formData = await event.request.formData();
+	submitEvent: async ({ locals, request, ...event }) => {
+		const formData = await request.formData();
 		const errorMessage = "An error has occurred."
 
 		const title = formData.get('title');
@@ -63,7 +63,11 @@ export const actions: Actions = {
 		const description = formData.get('description');
 		if (typeof description !== 'string') { return fail(400, { errorMessage: errorMessage }) }
 
-		const image = formData.get('image');
+		const imageResult = await storeSubmissionImage(formData);
+
+		if (typeof imageResult !== 'number') {
+			return imageResult;
+		}
 
 		
 		console.log("title: \'",title,"\', startTime: \'",startTime,"\', endTime: \'",endTime,"\', Location\'",location,"\', Desc: \'",description,"\'");
@@ -76,7 +80,8 @@ export const actions: Actions = {
 				startTime: parsedStartTime, 
 				endTime: parsedEndTime, 
 				location: location, 
-				description: description });
+				description: description,
+				image: imageResult });
 		} catch (e) {
 			return fail(500, { message: 'An error has occurred with the database' });
 		}

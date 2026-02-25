@@ -2,7 +2,7 @@
     import { enhance } from "$app/forms";
 </script>
 
-<form method="post" class="flex flex-col items-center justify-center space-y-8" use:enhance>
+<form method="post" action="?/submitEvent" class="flex flex-col items-center justify-center space-y-8" use:enhance>
 	<h1 class="text-5xl my-8">Opret event</h1>
 	
 	<div class = "flex flex-row">
@@ -42,6 +42,6 @@
 		</div>
 	</div>
 
-	<button class="border-1 p-1">Opret event!</button>	
+	<button class="border-1 p-1 post">Opret event!</button>	
 </form>
 

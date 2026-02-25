@@ -1,4 +1,4 @@
-import { open, access, constants as fsConstants, mkdir } from 'fs/promises';
+import { open, access, rm, constants as fsConstants, mkdir } from 'fs/promises';
 const ASSIGNMENT_IMAGE_DIRECTORY = './event-images';
 
 
@@ -37,4 +37,9 @@ export async function writeNewAssignmentImage(data: Blob, imageFileSuffix: strin
 	await handle.writeFile(bytes);
 	await handle.close();
 	return filename;
+}
+
+export async function deleteAssignmentImage(filename: string) {
+	const path = getAssignmentImagePath(filename);
+	return rm(path);
 }
