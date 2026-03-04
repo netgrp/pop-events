@@ -14,7 +14,13 @@
 		<nav class="flex">
 			<div class="flex-1">
 				{#if data.user}
-					<p>logged in as {data.user.username}</p>
+					<div class="flex flex-col">
+						<p>logged in as {data.user.username}</p>
+						<form method='post' action='/logout'>
+							<button class="">logout</button>
+						</form>
+					</div>
+
 				{:else}
 					<a href="/login">login</a>
 				{/if}

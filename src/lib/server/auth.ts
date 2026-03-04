@@ -79,3 +79,13 @@ export function deleteSessionTokenCookie(event: RequestEvent) {
 		path: '/'
 	});
 }
+
+export async function logout(event: RequestEvent) {
+	if (event.locals.session) {
+		await invalidateSession(event.locals.session.id);
+		deleteSessionTokenCookie(event);
+		return true;
+	} else {
+		return false;
+	}
+}
