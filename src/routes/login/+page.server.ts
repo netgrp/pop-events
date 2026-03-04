@@ -9,7 +9,7 @@ import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (event) => {
 	const { user } = event.locals;
-	if (!user) {
+	if (user) {
 		return redirect(302, '/');
 	}
 	return {};
