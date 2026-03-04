@@ -1,3 +1,4 @@
+import { createReadableStream } from '@sveltejs/kit/node';
 import { open, access, rm, constants as fsConstants, mkdir } from 'fs/promises';
 const ASSIGNMENT_IMAGE_DIRECTORY = './event-images';
 
@@ -37,6 +38,10 @@ export async function writeNewAssignmentImage(data: Blob, imageFileSuffix: strin
 	await handle.writeFile(bytes);
 	await handle.close();
 	return filename;
+}
+
+export function createReadableAssignmentImageStream(filename: string) {
+	return createReadableStream(getAssignmentImagePath(filename));
 }
 
 export async function deleteAssignmentImage(filename: string) {
