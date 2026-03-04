@@ -1,8 +1,10 @@
 <script lang="ts">
     import { enhance } from "$app/forms";
+    import type { PageProps } from "./$types";
+	const { form }: PageProps = $props();
 </script>
 
-<form method="post" action="?/submitEvent" class="flex flex-col items-center justify-center space-y-8" use:enhance>
+<form method="post" action="?/submitEvent" enctype="multipart/form-data" class="flex flex-col items-center justify-center space-y-8" use:enhance>
 	<h1 class="text-5xl my-8">Opret event</h1>
 	
 	<div class = "flex flex-row">
@@ -14,21 +16,12 @@
 			class="border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 user-invalid:focus:border-red-500 user-invalid:focus:ring-red-500 user-invalid:border-red-500"/>
 
 			
-			<div class="flex flex-row space-x-2">
-				<input type="date" name="startDate" required
-				class="w-7/10 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 user-invalid:focus:border-red-500 user-invalid:focus:ring-red-500 user-invalid:border-red-500"/>
-				
-				<input type="time" name="startTime" required
-				class="w-fit border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 user-invalid:focus:border-red-500 user-invalid:focus:ring-red-500 user-invalid:border-red-500"/>
-			</div>
+			<input type="datetime-local" name="startDate" required
+			class="w-7/10 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 user-invalid:focus:border-red-500 user-invalid:focus:ring-red-500 user-invalid:border-red-500"/>
 			
-			<div class="flex flex-row space-x-2">
-				<input type="date" name="endDate" required
-				class="w-7/10 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 user-invalid:focus:border-red-500 user-invalid:focus:ring-red-500 user-invalid:border-red-500"/>
+			<input type="datetime-local" name="endDate" required
+			class="w-7/10 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 user-invalid:focus:border-red-500 user-invalid:focus:ring-red-500 user-invalid:border-red-500"/>
 				
-				<input type="time" name="endTime" required
-				class="w-fit border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 user-invalid:focus:border-red-500 user-invalid:focus:ring-red-500 user-invalid:border-red-500"/>
-			</div>
 			<label for="image" class="mb-1">
 				Upload en plakat:
 			</label>
@@ -44,4 +37,6 @@
 
 	<button class="border-1 p-1 post">Opret event!</button>	
 </form>
+
+{#if form?.message != null}<p>{form.message}</p>{/if}
 

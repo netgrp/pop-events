@@ -47,15 +47,15 @@ export const actions: Actions = {
 		const title = formData.get('title');
 		if (typeof title !== 'string' || title == "") { return fail(400, { errorMessage: errorMessage }) }
 
-		const startTime = formData.get('startTime');
-		if (typeof startTime !== 'string' || !startTime) { return fail(400, { errorMessage: errorMessage }) }
-		const parsedStartTime = new Date(startTime);
+		const startDate = formData.get('startDate');
+		if (typeof startDate !== 'string' || !startDate) { return fail(400, { errorMessage: errorMessage }) }
+		const parsedStartDate = new Date(startDate);
 
-		const endTime = formData.get('endTime');
-		if (typeof endTime !== 'string' || !endTime) { return fail(400, { errorMessage: errorMessage }) }
-		const parsedEndTime = new Date(endTime);
+		const endDate = formData.get('endDate');
+		if (typeof endDate !== 'string' || !endDate) { return fail(400, { errorMessage: errorMessage }) }
+		const parsedEndDate = new Date(endDate);
 
-		if (parsedStartTime>parsedEndTime) { return fail(400, { errorMessage: errorMessage }) }
+		if (parsedStartDate>parsedEndDate) { return fail(400, { errorMessage: errorMessage }) }
 
 		const location = formData.get('location');
 		if (typeof location !== 'string' || location == "") { return fail(400, { errorMessage: errorMessage }) }
@@ -69,21 +69,20 @@ export const actions: Actions = {
 			return imageResult;
 		}
 
-		
-		console.log("title: \'",title,"\', startTime: \'",startTime,"\', endTime: \'",endTime,"\', Location\'",location,"\', Desc: \'",description,"\'");
-
-
 		try {
 			await db.insert(schema.event)
 			.values({
-				title: title, 
-				startTime: parsedStartTime, 
-				endTime: parsedEndTime, 
-				location: location, 
+				title: title,
+				startTime: parsedStartDate,
+				endTime: parsedEndDate,
+				location: location,
 				description: description,
 				image: imageResult });
-		} catch (e) {
-			return fail(500, { message: 'An error has occurred with the database' });
-		}
+			} catch (e) {
+				console.error('Error occured while inserting into event table', e);
+				return fail(500, { message: 'An error has occurred with the database' });
+			}
+			console.log("title: \'",title,"\', startTime: \'",startDate,"\', endTime: \'",endDate,"\', Location\'",location,"\', Desc: \'",description,"\'");
+		
 	}
 }
