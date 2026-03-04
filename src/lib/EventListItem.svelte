@@ -16,11 +16,12 @@
 	} else {
 		formattedDateString = `${event.startTime.getDate()}/${event.startTime.getMonth()} kl. ${String(event.startTime.getHours()).padStart(2,"0")}:${String(event.startTime.getMinutes()).padStart(2,"0")} - ${event.endTime.getDate()}/${event.endTime.getMonth()} kl. ${String(event.endTime.getHours()).padStart(2,"0")}:${String(event.endTime.getMinutes()).padStart(2,"0")}`;
 	}
+	const imageString = event.image.toString(16);
 </script>
 
 <li class="border p-1 bg-white mb-10">
 	<a href={`/${event.id}`} class="flex flex-row gap-2">
-		<img alt="pic" class="flex-2 border-4 aspect-[1/1.414]" src='/img/{event.image}'>
+		<img alt="pic" class="flex-2 border-4 aspect-[1/1.414] max-h-120" src='/img/{imageString}'>
 		<div class="flex flex-col flex-8">
 			<h1 class="text-3xl font-bold">{event.title}</h1>
 			<div>
