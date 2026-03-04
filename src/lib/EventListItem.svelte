@@ -5,8 +5,8 @@
 		location: string,
 		startTime: Date,
 		endTime: Date,
-		description: string | null
-		image: number | null
+		description: string | null,
+		image: number,
 	} = $props();
 
 	let formattedDateString = $state("");
