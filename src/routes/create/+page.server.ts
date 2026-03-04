@@ -51,7 +51,7 @@ async function storeSubmissionImage(form: FormData) {
 }
 
 export const actions: Actions = {
-	submitEvent: async ({ locals, request, ...event }) => {
+	submitEvent: async ({ request }) => {
 		const formData = await request.formData();
 		const errorMessage = "An error has occurred."
 
@@ -93,7 +93,6 @@ export const actions: Actions = {
 				console.error('Error occured while inserting into event table', e);
 				return fail(500, { message: 'An error has occurred with the database' });
 			}
-			console.log("title: \'",title,"\', startTime: \'",startDate,"\', endTime: \'",endDate,"\', Location\'",location,"\', Desc: \'",description,"\'");
-		
+		return redirect(302, '/')
 	}
 }
