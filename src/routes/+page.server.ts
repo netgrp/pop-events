@@ -13,9 +13,8 @@ export const load: PageServerLoad = async () => {
 			startTime: schema.event.startTime,
 			endTime: schema.event.endTime,
 			description: schema.event.description,
-			image: schema.event.image
+			image: schema.event.image,
 		})
 		.from(schema.event);
-		
-		return { events };
+	return { events };
 };

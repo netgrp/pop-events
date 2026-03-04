@@ -21,12 +21,12 @@ async function storeSubmissionImage(form: FormData) {
 
 	try {
 		const [{ insertedId }] = await db
-			.insert(schema.fileData)
+			.insert(schema.eventImage)
 			.values({
 				fileName: newFilename,
 				fileType: fileSuffix
 			 })
-			.returning({ insertedId: schema.fileData.id });
+			.returning({ insertedId: schema.eventImage.id });
 		imageId = insertedId;
 	} catch (e) {
 		await deleteAssignmentImage(newFilename);
