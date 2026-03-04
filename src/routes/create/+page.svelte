@@ -17,10 +17,10 @@
 
 			
 			<input type="datetime-local" name="startDate" required
-			class="w-7/10 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 user-invalid:focus:border-red-500 user-invalid:focus:ring-red-500 user-invalid:border-red-500"/>
+			class="border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 user-invalid:focus:border-red-500 user-invalid:focus:ring-red-500 user-invalid:border-red-500"/>
 			
 			<input type="datetime-local" name="endDate" required
-			class="w-7/10 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 user-invalid:focus:border-red-500 user-invalid:focus:ring-red-500 user-invalid:border-red-500"/>
+			class="border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 user-invalid:focus:border-red-500 user-invalid:focus:ring-red-500 user-invalid:border-red-500"/>
 				
 			<label for="image" class="mb-1">
 				Upload en plakat:
