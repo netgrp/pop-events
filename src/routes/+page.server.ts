@@ -1,6 +1,7 @@
 import type { PageServerLoad } from "./$types";
 import { db } from "$lib/server/db";
 import * as schema from "$lib/server/db/schema";
+import { asc } from "drizzle-orm";
 
 
 
@@ -15,6 +16,7 @@ export const load: PageServerLoad = async () => {
 			description: schema.event.description,
 			image: schema.event.image,
 		})
-		.from(schema.event);
+		.from(schema.event)
+		.orderBy(asc(schema.event.startTime));
 	return { events };
 };
