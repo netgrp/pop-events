@@ -8,8 +8,9 @@ import * as table from '$lib/server/db/schema';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (event) => {
-	if (event.locals.user) {
-		return redirect(302, '/demo/lucia');
+	const { user } = event.locals;
+	if (!user) {
+		return redirect(302, '/');
 	}
 	return {};
 };
