@@ -1,8 +1,19 @@
-import { fail } from "@sveltejs/kit";
+import { fail, redirect } from "@sveltejs/kit";
 import type { Actions } from "./$types";
 import { db } from "$lib/server/db";
 import * as schema from '$lib/server/db/schema';
 import { deleteAssignmentImage, writeNewAssignmentImage } from "$lib/imageHandler";
+import type { PageServerLoad } from "./$types";
+
+export const load: PageServerLoad = async (event) =>  {
+	const { user } = event.locals;
+
+	if (!user) {
+		return redirect(302, '/login')
+	}
+
+	return { user };
+}
 
 async function storeSubmissionImage(form: FormData) {
 	const image = form.get('image');
