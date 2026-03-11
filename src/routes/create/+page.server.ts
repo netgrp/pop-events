@@ -44,7 +44,7 @@ async function storeSubmissionImage(form: FormData) {
 	}
 
 	if (imageId == undefined) {
-		return fail(500, { message: 'image could not be uploaded' });
+		return fail(500, { message: 'Image could not be uploaded' });
 	}
 
 	return imageId;
@@ -53,26 +53,25 @@ async function storeSubmissionImage(form: FormData) {
 export const actions: Actions = {
 	submitEvent: async ({ request }) => {
 		const formData = await request.formData();
-		const errorMessage = "An error has occurred."
 
 		const title = formData.get('title');
-		if (typeof title !== 'string' || title == "") { return fail(400, { errorMessage: errorMessage }) }
+		if (typeof title !== 'string' || title == "") { return fail(400, { errorMessage: "Error with the title occurred." }) }
 
 		const startDate = formData.get('startDate');
-		if (typeof startDate !== 'string' || !startDate) { return fail(400, { errorMessage: errorMessage }) }
+		if (typeof startDate !== 'string' || !startDate) { return fail(400, { errorMessage: "Error with the start date occurred." }) }
 		const parsedStartDate = new Date(startDate);
 
 		const endDate = formData.get('endDate');
-		if (typeof endDate !== 'string' || !endDate) { return fail(400, { errorMessage: errorMessage }) }
+		if (typeof endDate !== 'string' || !endDate) { return fail(400, { errorMessage: "Error with the end date occurred." }) }
 		const parsedEndDate = new Date(endDate);
 
-		if (parsedStartDate>parsedEndDate) { return fail(400, { errorMessage: errorMessage }) }
+		if (parsedStartDate>parsedEndDate) { return fail(400, { errorMessage: "Start date must precede end date." }) }
 
 		const location = formData.get('location');
-		if (typeof location !== 'string' || location == "") { return fail(400, { errorMessage: errorMessage }) }
+		if (typeof location !== 'string' || location == "") { return fail(400, { errorMessage: "Error with location occurred." }) }
 
 		const description = formData.get('description');
-		if (typeof description !== 'string') { return fail(400, { errorMessage: errorMessage }) }
+		if (typeof description !== 'string') { return fail(400, { errorMessage: "Error with description occurred." }) }
 
 		const imageResult = await storeSubmissionImage(formData);
 
