@@ -10,7 +10,7 @@
 </svelte:head>
 
 <div class="flex flex-col h-screen">
-	<header class="h-max border-b-2 z-10 bg-white">
+	<!-- <header class="h-max border-b-2 z-10 bg-white">
 		<nav class="flex">
 			<div class="flex-1">
 				{#if data.user}
@@ -34,7 +34,7 @@
 				{/if}
 			</div>
 		</nav>
-	</header>
+	</header> -->
 
 	<main class="flex flex-col grow relative">
 		<div id="wrapper" class="w-7/10 mx-auto self-center h-full bg-white overflow-auto absolute">
