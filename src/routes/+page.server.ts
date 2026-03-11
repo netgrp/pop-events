@@ -19,5 +19,26 @@ export const load: PageServerLoad = async () => {
 		.from(schema.event)
 		.where(gte(schema.event.endTime, sql`now()`))
 		.orderBy(asc(schema.event.startTime));
-	return { events };
+
+	const eventsByMonthYear = new Map<
+		{ month: number; year: number },
+		typeof events
+		>();
+	
+	for (const event of events) {
+		const month = event.startTime.getMonth();
+		const year = event.startTime.getFullYear();
+
+		let key = [...eventsByMonthYear.keys()].find(
+			k => k.month === month && k.year === year
+		);
+
+		if (!key) {
+			key = { month, year };
+			eventsByMonthYear.set(key, []);
+		}
+
+		eventsByMonthYear.get(key)!.push(event);
+	}
+	return { events, eventsByMonthYear };
 };
