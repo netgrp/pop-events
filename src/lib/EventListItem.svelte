@@ -20,8 +20,10 @@
 </script>
 
 <li class="mb-5">
-	<h1 class="text-3xl font-light">{event.title}</h1>
-
-	<p>{event.location}, {formattedDateString}</p>
-	<p>{event.description}</p>
+	<!-- TODO: set link to event route. -->
+	<a href="/">
+		<h1 class="text-3xl font-light">{event.title}</h1>
+		<p class="font-light">{event.location}, {formattedDateString}</p>
+		<p>{event.description}</p>
+	</a>
 </li>
