@@ -37,7 +37,7 @@
 	</header> -->
 
 	<main class="flex flex-col grow relative">
-		<div id="wrapper" class="w-7/10 mx-auto self-center h-full bg-white overflow-auto absolute">
+		<div id="wrapper" class="w-6/10 mx-auto self-center h-full bg-white overflow-auto absolute">
 			{@render children?.()}	
 		</div>
 	</main>
