@@ -1,4 +1,6 @@
 <script lang="ts">
+    import { formatEventDateString } from "$lib/dateStringHandler";
+
 	const event: {
 		id: number,
 		title: string,
@@ -9,13 +11,8 @@
 		image: number,
 	} = $props();
 
-	let formattedDateString = $state("");
-	if (event.startTime.getDate() == event.endTime.getDate()
-		&& event.startTime.getMonth() == event.endTime.getMonth()) {
-		formattedDateString = `${event.startTime.getDate()}/${event.startTime.getMonth()+1}, ${String(event.startTime.getHours()).padStart(2,"0")}:${String(event.startTime.getMinutes()).padStart(2,"0")} - ${String(event.endTime.getHours()).padStart(2,"0")}:${String(event.endTime.getMinutes()).padStart(2,"0")}`;
-	} else {
-		formattedDateString = `${event.startTime.getDate()}/${event.startTime.getMonth()+1} kl. ${String(event.startTime.getHours()).padStart(2,"0")}:${String(event.startTime.getMinutes()).padStart(2,"0")} - ${event.endTime.getDate()}/${event.endTime.getMonth()+1} kl. ${String(event.endTime.getHours()).padStart(2,"0")}:${String(event.endTime.getMinutes()).padStart(2,"0")}`;
-	}
+	const formattedDateString = formatEventDateString(event.startTime, event.endTime);
+
 	const imageString = event.image.toString(16);
 </script>
 
