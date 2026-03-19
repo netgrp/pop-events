@@ -36,9 +36,23 @@
 		</nav>
 	</header> -->
 
-	<main class="flex flex-col grow relative">
-		<div id="wrapper" class="w-6/10 mx-auto self-center h-full bg-white overflow-auto absolute">
+	<main class="flex flex-col grow">
+		<div id="wrapper" class="w-6/10 mx-auto self-center h-full bg-white no-scrollbar overflow-scroll">
 			{@render children?.()}	
 		</div>
 	</main>
 </div>
+
+<style>
+	@layer utilities {
+		/* Hide scrollbar for Chrome, Safari and Opera */
+		.no-scrollbar::-webkit-scrollbar {
+			display: none;
+		}
+		/* Hide scrollbar for IE, Edge and Firefox */
+		.no-scrollbar {
+			-ms-overflow-style: none;  /* IE and Edge */
+			scrollbar-width: none;  /* Firefox */
+		}
+	}
+</style>
