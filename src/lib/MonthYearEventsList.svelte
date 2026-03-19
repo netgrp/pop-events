@@ -21,8 +21,8 @@
 </script>
 
 <div class="flex flex-row border-t-1 mb-16 pt-2">
-	<p class="font-extrabold text-3xl w-xs">{months[data.monthYear.month]} {data.monthYear.year}</p>
-	<div class="flex flex-col">
+	<p class="font-extrabold text-3xl min-w-1/4">{months[data.monthYear.month]} {data.monthYear.year}</p>
+	<div class="flex flex-col w-3/4">
 		{#each data.events as event}
 			<EventListItem { ...event }/>
 		{/each}
