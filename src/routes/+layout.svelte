@@ -1,12 +1,13 @@
 <script lang="ts">
 	import '../app.css';
-	import favicon from '$lib/assets/favicon.svg';
+	import favicon from '$lib/assets/pop-opti-nofont.svg';
 	
 	let { children, data } = $props();
 </script>
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
+	<title>POP Events</title>
 </svelte:head>
 
 <div class="flex flex-col h-screen">
