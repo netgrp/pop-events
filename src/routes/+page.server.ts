@@ -23,8 +23,8 @@ export const load: PageServerLoad = async () => {
 	const eventsByMonthYear = new Map<
 		{ month: number; year: number },
 		typeof events
-		>();
-	
+	>();
+
 	for (const event of events) {
 		const month = event.startTime.getMonth();
 		const year = event.startTime.getFullYear();

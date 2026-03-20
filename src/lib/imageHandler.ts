@@ -8,7 +8,7 @@ function generateImageFileName(suffix: string) {
 	return `${uuid}${suffix}`;
 }
 
-function getAssignmentImagePath(filename: string) {
+function getEventImagePath(filename: string) {
 	return `${ASSIGNMENT_IMAGE_DIRECTORY}/${filename}` as const;
 }
 
@@ -25,26 +25,37 @@ async function ensureDirectoryExistence(directory: string) {
 	}
 }
 
-export async function openAssignmentImage(filename: string, flags = 'wx', mode = 0o660) {
+export async function openEventImage(filename: string, flags = 'wx', mode = 0o660) {
 	await ensureDirectoryExistence(ASSIGNMENT_IMAGE_DIRECTORY);
-	const path = getAssignmentImagePath(filename);
+	const path = getEventImagePath(filename);
 	return open(path, flags, mode);
 }
 
-export async function writeNewAssignmentImage(data: Blob, imageFileSuffix: string) {
+/**
+ * Writes a new image.
+ * @param data The file data.
+ * @param imageFileSuffix The image file suffix.
+ * @returns The file name of the written image.
+ */
+export async function writeNewEventImage(data: Blob, imageFileSuffix: string) {
 	const filename = generateImageFileName(imageFileSuffix);
-	const handle = await openAssignmentImage(filename);
+	const handle = await openEventImage(filename);
 	const bytes = await data.bytes();
 	await handle.writeFile(bytes);
 	await handle.close();
 	return filename;
 }
 
-export function createReadableAssignmentImageStream(filename: string) {
-	return createReadableStream(getAssignmentImagePath(filename));
+export function createReadableEventImageStream(filename: string) {
+	return createReadableStream(getEventImagePath(filename));
 }
 
-export async function deleteAssignmentImage(filename: string) {
-	const path = getAssignmentImagePath(filename);
+/**
+ * Deletes an event image
+ * @param filename The filename of the image
+ */
+
+export async function deleteEventImage(filename: string) {
+	const path = getEventImagePath(filename);
 	return rm(path);
 }

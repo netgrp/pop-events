@@ -2,7 +2,7 @@ import { fail, redirect } from "@sveltejs/kit";
 import type { Actions } from "./$types";
 import { db } from "$lib/server/db";
 import * as schema from '$lib/server/db/schema';
-import { deleteAssignmentImage, writeNewAssignmentImage } from "$lib/imageHandler";
+import { deleteEventImage, writeNewEventImage } from "$lib/imageHandler";
 import type { PageServerLoad } from "./$types";
 
 export const load: PageServerLoad = async (event) =>  {
@@ -15,6 +15,11 @@ export const load: PageServerLoad = async (event) =>  {
 	return { user };
 }
 
+/**
+ * Stores an image in the database.
+ * @param form The formdata with image.
+ * @returns The unique image ID.
+ */
 async function storeSubmissionImage(form: FormData) {
 	const image = form.get('image');
 
@@ -26,7 +31,7 @@ async function storeSubmissionImage(form: FormData) {
 
 	const fileSuffix = originalFilename.slice(originalFilename.lastIndexOf('.'));
 
-	const newFilename = await writeNewAssignmentImage(image, fileSuffix);
+	const newFilename = await writeNewEventImage(image, fileSuffix);
 
 	let imageId: number | undefined;
 
@@ -40,7 +45,7 @@ async function storeSubmissionImage(form: FormData) {
 			.returning({ insertedId: schema.eventImage.id });
 		imageId = insertedId;
 	} catch (e) {
-		await deleteAssignmentImage(newFilename);
+		await deleteEventImage(newFilename);
 	}
 
 	if (imageId == undefined) {

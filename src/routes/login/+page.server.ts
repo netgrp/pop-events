@@ -1,5 +1,4 @@
 import { hash, verify } from '@node-rs/argon2';
-import { encodeBase32LowerCase } from '@oslojs/encoding';
 import { fail, redirect } from '@sveltejs/kit';
 import { eq } from 'drizzle-orm';
 import * as auth from '$lib/server/auth';
@@ -20,7 +19,7 @@ export const actions: Actions = {
 		const formData = await event.request.formData();
 		const username = formData.get('username');
 		const password = formData.get('password');
-		const errorMessage = "Forkert brugernavn eller password"
+		const errorMessage = "Wrong username or password."
 
 		if (!validateUsername(username)) {
 			return fail(400, { message: errorMessage });
